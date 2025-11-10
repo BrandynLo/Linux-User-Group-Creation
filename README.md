@@ -4,7 +4,6 @@
 
 A simple,  Bash script to automate bulk user creation on Linux systems. It reads a CSV-like input file, creates users and groups as needed, sets initial passwords, and assigns group memberships.
 
-Intended for lab environments and bulk user enviornemnts within newly built servers.
 
 ## Features
 
@@ -16,6 +15,7 @@ Intended for lab environments and bulk user enviornemnts within newly built serv
 - Update group membership even if user already exists
 - Detailed logging with timestamps
 - No external dependencies
+- Prompts user to change password after logging in with temporary password.
 
 ## Important Notes
 
