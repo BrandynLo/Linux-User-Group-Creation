@@ -11,11 +11,10 @@ A simple,  Bash script to automate bulk user creation on Linux systems. It reads
 - Automatically create groups if they don't exist
 - Set initial passwords (hashed with `chpasswd`)
 - Add users to one or more supplementary groups
-- Skip password changes for existing users (idempotent password handling)
 - Update group membership even if user already exists
-- Detailed logging with timestamps
 - No external dependencies
 - Prompts user to change password after logging in with temporary password.
+- Techincally these passwords are not hashed, so if this document is accessed, passwords are not hashed/secured. This is meant for a temporary password until end user changes it. In general it is hashed, but this is the only flaw. 
 
 ## Important Notes
 
@@ -25,10 +24,13 @@ A simple,  Bash script to automate bulk user creation on Linux systems. It reads
 - Run with `sudo` — requires root privileges.
 
 ## Usage
+```bash
+git clone https://github.com/BrandynLo/Linux-User-Group-Creation
+```
 
 ```bash
 chmod +x create_groups_for_users.sh
-sudo ./create_groups_for_users.sh [input_file]
+sudo ./create_groups_for_users.sh 
 ```
 <img width="746" height="420" alt="image" src="https://github.com/user-attachments/assets/84bc1ccc-a626-4c53-b9ea-1fc66b36b6e4" />
 
