@@ -4,7 +4,17 @@
 
 A simple,  Bash script to automate bulk user creation on Linux systems. It reads a CSV-like input file, creates users and groups as needed, sets initial passwords, and assigns group memberships.
 
+## ⚠️ Security Note: Plaintext Passwords in `create-users.input`
 
+**Important**: The passwords listed in the `create-users.input` file are **stored and processed in plaintext** (not hashed).
+
+### Why this is done
+- This script is designed for **initial user provisioning** in controlled, trusted environments (e.g., new server builds, lab setups, air-gapped systems, or automated deployment in secure CI/CD pipelines).
+- The passwords in the input file are **temporary bootstrap credentials** intended to be used **only once**.
+- Immediately after account creation, the script forces a password change on first login:
+  ```bash
+  sudo passwd -e "$username"  # Expires password → user must change it
+  ```
 ## Features
 
 - Create multiple users from a single file
@@ -14,7 +24,6 @@ A simple,  Bash script to automate bulk user creation on Linux systems. It reads
 - Update group membership even if user already exists
 - No external dependencies
 - Prompts user to change password after logging in with temporary password.
-- Techincally these passwords are not hashed, so if this document is accessed, passwords are not hashed/secured. This is meant for a temporary password until end user changes it. In general it is hashed, but this is the only flaw. 
 
 ## Important Notes
 
